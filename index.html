@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pathfinder-lab — watch search algorithms explore</title>
+  <meta name="description" content="Interactive grid visualizer for BFS, DFS, Dijkstra, and A*. Draw walls, drag markers, generate perfect mazes, and watch the search animate step by step.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <p class="eyebrow">search algorithms, animated</p>
+    <h1>pathfinder-lab</h1>
+    <p class="lede">Draw walls, drop a maze, and watch BFS, DFS, Dijkstra, and A* explore the grid in real time.</p>
+  </header>
+
+  <section class="toolbar card" aria-label="Controls">
+    <div class="control">
+      <label for="algorithm-select">Algorithm</label>
+      <select id="algorithm-select">
+        <option value="bfs">BFS — breadth-first</option>
+        <option value="dfs">DFS — depth-first</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="astar">A* — A-star</option>
+      </select>
+    </div>
+    <div class="control speed-control">
+      <label for="speed-input">Speed <span id="speed-label">60 cells/s</span></label>
+      <input id="speed-input" type="range" min="5" max="240" step="5" value="60">
+    </div>
+    <div class="actions">
+      <button id="run-btn" type="button" class="btn primary">Run search</button>
+      <button id="maze-btn" type="button" class="btn">Generate maze</button>
+      <button id="random-btn" type="button" class="btn">Random walls</button>
+      <button id="clear-btn" type="button" class="btn">Clear walls</button>
+    </div>
+  </section>
+
+  <section class="board card" aria-label="Grid">
+    <canvas id="grid-canvas" width="600" height="360" role="img" aria-label="Pathfinding grid: green S is the start, rose G is the goal; dark-blue blocks are walls."></canvas>
+    <div class="board-foot">
+      <p id="status" class="status" role="status" aria-live="polite">Draw walls or drag the markers, then press Run search.</p>
+      <dl class="stats">
+        <div><dt>Visited</dt><dd id="visited-count">0</dd></div>
+        <div><dt>Path steps</dt><dd id="path-length">—</dd></div>
+        <div><dt>Search time</dt><dd id="elapsed">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <p class="tips">
+    Drag on the grid to paint walls. Start a drag on a wall, hold <kbd>Shift</kbd>, or use right-click to erase.
+    Drag the green <strong>S</strong> or rose <strong>G</strong> markers to move them.
+  </p>
+
+  <footer class="foot">
+    <p>All search code is in <code>logic.js</code> — plain JavaScript, no libraries, tested with <code>node --test</code>.</p>
+  </footer>
+</div>
+</body>
+</html>
